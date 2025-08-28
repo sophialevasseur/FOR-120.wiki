@@ -75,13 +75,56 @@
 * > Number of cylinders (tracks), heads (sides), and sectors (aka CHS) uniquely identify the physical geometry of the storage units on a disk  
 * > CHS also yields disk capacity:
 * > > Capacity = Cylinders x Heads x Sectors x sector_size
-Logical Block Addresses (LBA)
+* Logical Block Addresses (LBA)
 
+## Calculating Disk Capacity
+* Western Digital 26400
+* > 13328 cylinders
+* > 15 heads
+* > 63 sectors/track
+* > 512 B/sector
+* > Capacity = 13328 x 15 x 63 x 512 = 6,448,619,520 B
 
+Where does that Data reside
+* Why more than 1 platter
+* > Add more storage
+* > As more platters are added to the fixed HHD, the gaps between each disk decreases
+* > > More susceptible to vibrations and platter imperfections
+* The TREND has been to decrease the number of platters by increasing the area density on each
 
+Sectors
+* The physical unit of hard drive data storage
+* > A “bucket” to store parts of a file into
+* > Typically 512 bytes in size + some additional bytes for internal drive control
+* > 1 sector = 4096 (4K) bytes for new disks
+* > Assume 512 unless there is something on manufacturing label that suggests otherwise
 
+<img width="765" height="288" alt="image" src="https://github.com/user-attachments/assets/c90fce78-a5e0-4ee8-a2e9-da943bcf56ca" />
 
+* + info?
+* > ID Information
+* > > Sector # and status (good/bad)
+* > > If bad you don’t wanna store data there
+* > Synchronization fields
+* > > Helps drive controller guide the read process
+* > ECC 
+* > > Error correcting code the ensures data integrity
+* > > Theres a certain level of failure we expect for sectors which is why we move away from hard drives
+* Bad Sectors
+* > Areas of the platter that are damaged and not useable
+* > > Caused by
+* > > > Excessive read/writes
+* > > > Certain viruses
+* > > > Sudden voltage surges
+* > The process of identifying Bad Sectors – defect mapping
+* Modern hard drives will have a pool of reserved sectors to pull from when one fails
+* > This process is called Spare Sectoring
+* When Bad Sectors are identified, they can not easily be seen by any operating system
+* > Typically hardware devices such as the PC-3000 is required. 
 
-
-
-
+## REVIEW
+* > Physical storage container for data
+* > Lives on Tracks
+* > Typically 512 Bytes or 4KB (direct user action required to change)
+* > Metadata (info) stored in each Sector that helps hard drive functionality
+* > Sectors can fail
