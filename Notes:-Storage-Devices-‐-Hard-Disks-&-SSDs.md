@@ -1,11 +1,11 @@
-## Storage media 
+### Storage media 
 * In general, mass storage tech are grouped into three broad categories
 * > Magnetic media
 * > > Hard disks and tapes
 * > Non-volatile memory (flash
 * > Optical media
 
-## HDD - Various Form Factors
+# HDD - Various Form Factors
 * 3,5”
 * 2.5”
 * 1.8”
@@ -85,14 +85,14 @@
 * > 512 B/sector
 * > Capacity = 13328 x 15 x 63 x 512 = 6,448,619,520 B
 
-Where does that Data reside
+## Where does that Data reside
 * Why more than 1 platter
 * > Add more storage
 * > As more platters are added to the fixed HHD, the gaps between each disk decreases
 * > > More susceptible to vibrations and platter imperfections
 * The TREND has been to decrease the number of platters by increasing the area density on each
 
-Sectors
+## Sectors
 * The physical unit of hard drive data storage
 * > A “bucket” to store parts of a file into
 * > Typically 512 bytes in size + some additional bytes for internal drive control
@@ -128,3 +128,109 @@ Sectors
 * > Typically 512 Bytes or 4KB (direct user action required to change)
 * > Metadata (info) stored in each Sector that helps hard drive functionality
 * > Sectors can fail
+
+## File Fragmentation on HHD
+
+
+<img width="553" height="312" alt="{4BA4DFB2-A25A-4CEB-995C-5A494D9A7741}" src="https://github.com/user-attachments/assets/c04520a1-9c94-4f90-9fa8-def941e90687" />
+
+# SSD→ Solid State Drive
+* Data is stored in an array of memory cells
+
+## Advantages of SSD over HD
+* Constant seek time (even for random access)
+* File Fragmentation not an issue!
+* No moving parts, shake all you want!
+> No mechanical failure problems
+> Fast startup time (no spin up)
+> No motor noise
+* Lighter in weight
+* Low power
+
+# SSD problem areas
+* Overwriting process is complicated & expensive
+> read-erase-modify-write cycle
+> SSDs don’t delete data just write over them
+* Cells have limited life/cycles
+> Wear leveling must be used
+* Data recovery issues
+* Data carving issues
+* Power faults can cause data loss or worse, a bricked device! 
+
+SSD Internals
+* Flash based storage
+> NAND flash
+* Controller
+
+* (The popular functions and features decided by the controller include reading, writing, error checking, erasing, garbage collection, encryption, wear-levelling, overprovisioning, and RAISE (Redundant Array of Independent Silicon Elements)
+* The new design achieved this target by only allowing multiple cells to be erased and programmed instead of individual cells. This not only gives the density benefits of EPROM and the electrically-reprogrammable benefits of E2PROMs, it also results in faster access times: it takes less time to issue a single command for programming or erasing a large number of cells than it does to issue one per cell.) 
+
+<img width="407" height="318" alt="{F8E4ADE7-CD8C-4671-98BA-42C3D0944E68}" src="https://github.com/user-attachments/assets/349eb6f9-20d7-4678-bbcd-0b88d16eb988" />
+
+<img width="496" height="236" alt="{1B839F71-57D1-4D65-870B-414ADA95BFCE}" src="https://github.com/user-attachments/assets/0e187b7f-7474-493b-9199-95bb0bdd1d1f" />
+
+## SSD Internals - Data Storage
+* Data is written in blocks & pages
+> Mapping to LBA (sectors) is maintained
+* 1 page is 512 bytes
+* Sections are sectors, sections make pages, pages make blocks
+
+<img width="497" height="325" alt="{F45CF9F3-F310-47D7-A7A1-4D32EF39FD54}" src="https://github.com/user-attachments/assets/b41dd013-d74f-4830-9d51-c266a54fc42a" />
+
+## Erasing and Write Amplification
+* Write is fast
+> But rewrite/overwrite involves additional erasing step
+> Entire Blocks (not pages or sections) must be erased!
+* When you erase data you have to delete a whole block (over a megabyte)
+* All pages that are not being edited but still in use will be moved into buffer before block is erased
+* Time consuming**** 
+> Doing this process everytime you need to edit data will be a tedious process
+
+## Optimize Strategies
+
+<img width="547" height="384" alt="{7C9D8872-7F46-4DD9-96B9-89B3F4AF7E3A}" src="https://github.com/user-attachments/assets/ae86474b-7d1e-4357-b9e0-da14337f1823" />
+
+<img width="668" height="350" alt="{9E30DA0A-6CA8-4DB7-A0E3-049D0F415A6C}" src="https://github.com/user-attachments/assets/507301a3-900b-4f6e-80a1-dc18744a74bc" />
+
+## Garbage Collection: 
+* Mark pages stale and use F-J to store edited data
+* File is edited again but new content must be saved - out of pages
+* Use a new block (block 300)
+* Mark 544 stale and safe to erase
+
+<img width="651" height="449" alt="{57510027-50BF-4647-AF4D-2C5884415F49}" src="https://github.com/user-attachments/assets/a457231d-df1e-4e2f-927c-a55f32afd389" />
+
+## The Trim command: 
+* Process of deleting data
+* On a normal ssd you dont delete data but rather mark it as deleted
+* File Deletion on a normal HDD
+> File is marked as deleted in the File system’s database
+> HDD has no clue which sectors are freed up
+> TRIM marks data blocks as stale
+* SSDs need to know this info..
+> Modern OS have support for this command
+> > Windows 7 +
+> > Mac OSX 10.6.8 +
+> > Android 4.3 +
+> > Linux kernel 2.6.28 +
+
+## Over Provisioning
+* Individual memory cells have limited read/write cycles
+> Few thousand cycles (5000 – 50000)
+* Like hard disks
+> SSDs have extra capacity not accessible by normal users
+* Unlike hard disks
+> Approx. 10-25% more storage than stated capacity
+> Overprovisioned areas are continuously used
+* Using ssd to fullest extent
+
+## Forensics on HDD, SSD (Paper)
+* How are you running into issues when you are …
+1. Imaging (forensic data copy) issues?
+2. Access to Deleted files?
+3. Built-in encryption?
+
+# VOCAB 
+* Partitions → space not being utilized by the hard drive
+* Unallocated space → Not holding active data/ being formatted within a partition
+* Slack space → You have a partially full block ( not using every bit of space, free space)
